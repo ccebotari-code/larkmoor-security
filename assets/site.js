@@ -50,4 +50,20 @@
     }
   };
   log('page_view');
+
+  document.querySelector('.cn').addEventListener('click', () => {
+    log('nav_click');
+    location.href = new URL('../book.html', document.querySelector('script[src$="assets/site.js"]').src).href;
+  });
+
+  const note = store.get('note');
+  if (note) {
+    try { sessionStorage.removeItem(P + 'note') } catch (e) {}
+    const el = document.createElement('div');
+    el.className = 'note';
+    el.textContent = note;
+    document.body.append(el);
+    log('note_shown', { note });
+    setTimeout(() => { el.remove(); log('note_hidden') }, 4000);
+  }
 })();

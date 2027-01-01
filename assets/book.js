@@ -1,12 +1,11 @@
 (function(){
   const LM = window.LM || { log(){}, attempt(){ return 1 }, nextAttempt(){}, outcome(){ return 'ok' } };
   const $ = id => document.getElementById(id);
-  const step1 = $('step1'), step2 = $('step2'), result = $('result');
+  const step1 = $('step1'), step2 = $('step2');
   const dateSel = $('date'), timeSel = $('time');
   const FIELDS = ['name', 'email', 'company', 'service', 'message'];
   const HOURS = [9, 10, 11, 12, 13, 14, 15, 16];
-  const taken = new Set();
-  let last = null;
+  const taken = new Set((sessionStorage.getItem('lm_taken') || '').split(',').filter(Boolean));
   function hash(s){
     let x = 0x811c9dc5;
     for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0 }
@@ -77,7 +76,6 @@
   function show(n){
     step1.hidden = n !== 1;
     step2.hidden = n !== 2;
-    result.hidden = n !== 3;
     try { const r = $('booking').getBoundingClientRect(); if (r.top < 0) $('booking').scrollIntoView({ block: 'start' }) } catch (e) {}
   }
 
@@ -120,32 +118,17 @@
     }
     const outcome = LM.outcome();
     const label = dateSel.options[dateSel.selectedIndex].text;
-    last = { date: dateSel.value, time: timeSel.value, label };
-    LM.log('step2_submitted', { date: last.date, time: last.time, dateLabel: label, timezone: 'CET', outcome });
+    const date = dateSel.value, time = timeSel.value;
+    LM.log('step2_submitted', { date, time, dateLabel: label, timezone: 'CET', outcome });
     LM.nextAttempt();
-    if (outcome === 'ok') {
-      $('result-title').textContent = 'Consultation booked';
-      $('result-text').textContent = 'Check your email for the confirmation. See you on ' + label + ' at ' + last.time + ' CET.';
-      $('result-again').hidden = true;
-    } else {
-      taken.add(last.date + ' ' + last.time);
-      $('result-title').textContent = 'Consultation not booked';
-      $('result-text').textContent = 'That time is no longer available. Please pick another time.';
-      $('result-again').hidden = false;
-    }
-    show(3);
-    $('result-title').setAttribute('tabindex', '-1');
-    $('result-title').focus();
+    taken.add(date + ' ' + time);
+    sessionStorage.setItem('lm_taken', [...taken].join(','));
+    sessionStorage.setItem('lm_note', outcome === 'ok'
+      ? 'Consultation booked for ' + label + ' at ' + time + ' CET.'
+      : 'Consultation not booked. ' + label + ' at ' + time + ' CET is no longer available.');
+    location.href = 'index.html';
   });
 
-  $('again').addEventListener('click', () => {
-    LM.log('pick_another_time', last ? { date: last.date, time: last.time } : {});
-    fillDates();
-    fillTimes();
-    setError('date', ''); setError('time', '');
-    show(2);
-    dateSel.focus();
-  });
   try {
     const s = new URLSearchParams(location.search).get('service');
     if (s && [...$('service').options].some(o => o.value === s)) $('service').value = s;
