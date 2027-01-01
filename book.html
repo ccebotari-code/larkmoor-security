@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a consultation · Larkmoor Security</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Book a free 30-minute security consultation with Larkmoor Security.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="book.html">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0b3a5c"/><path d="M7 24c6-1 10-5 14-10 2-3 6-4 9-3l4-1-3 3c0 5-4 10-10 12-5 2-10 1-14-1z" fill="#fff"/><path d="M19 27l-3 6M23 26l-1 6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="29" cy="12.5" r="1" fill="#0b3a5c"/></svg><span>Larkmoor Security</span></a>
+    <nav class="nav" aria-label="Main"><a href="services.html">Services</a><a href="about.html">About</a><a href="blog/index.html">Blog</a><a class="btn" href="book.html">Book a consultation</a></nav>
+  </div>
+</header>
+<main>
+
+<section class="pagehead"><div class="wrap"><h1>Book a consultation</h1><p>A free 30-minute video call with one of our consultants. Tell us a little about what you need and pick a time that suits you.</p></div></section>
+<section class="band">
+  <div class="wrap bookwrap">
+    <div class="panel" id="booking">
+      <form id="step1" novalidate>
+        <p class="stepno">Step 1 of 2</p>
+        <h2>Your details</h2>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="company">Company <span class="opt">(optional)</span></label>
+          <input id="company" name="company" type="text" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="service">What do you need help with? <span class="opt">(optional)</span></label>
+          <select id="service" name="service">
+            <option value="">Not sure yet</option>
+            <option value="web-app">Web application penetration test</option><option value="cloud">Cloud configuration review</option><option value="audit">Security audit</option><option value="compliance">Compliance readiness</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Short message <span class="opt">(optional)</span></label>
+          <textarea id="message" name="message" rows="4"></textarea>
+        </div>
+        <div class="actions"><button class="btn" type="submit">Continue</button></div>
+      </form>
+
+      <form id="step2" novalidate hidden>
+        <p class="stepno">Step 2 of 2</p>
+        <h2>Pick a date and time</h2>
+        <p class="summary" id="who"></p>
+        <div class="row2">
+          <div class="field">
+            <label for="date">Date</label>
+            <select id="date" name="date" required aria-describedby="date-error"><option value="">Choose a date</option></select>
+            <p class="error" id="date-error"></p>
+          </div>
+          <div class="field">
+            <label for="time">Time (CET)</label>
+            <select id="time" name="time" required disabled aria-describedby="time-error"><option value="">Choose a date first</option></select>
+            <p class="error" id="time-error"></p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn ghost" type="button" id="back">Back</button>
+          <button class="btn" type="submit">Book consultation</button>
+        </div>
+      </form>
+
+      <div class="result" id="result" hidden aria-live="polite">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#1f8a4c"/><path d="M21 37l10 10 20-22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 id="result-title"></h2>
+        <p id="result-text"></p>
+        <p id="result-again" hidden><button class="btn" type="button" id="again">Pick another time</button></p>
+      </div>
+    </div>
+
+    <aside class="side">
+      <h2>What to expect</h2>
+      <ul>
+        <li>A 30-minute video call, free and without obligation.</li>
+        <li>One of our consultants will ask about your systems and what worries you.</li>
+        <li>Within two working days you get a short proposal with scope and price.</li>
+        <li>Times are shown in Central European Time (CET).</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="blog/index.html">Blog</a><a href="book.html">Book a consultation</a></nav>
+    <p>Larkmoor Security. Security audits and penetration testing for growing businesses. Questions: hello@larkmoor.example</p>
+    <p class="note">Fictional company. This site was built to test AI agents. Don't enter real personal details.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>
